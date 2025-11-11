@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bestiario de Gjaku</title>
+    <meta
+      name="description"
+      content="Bestiario interactivo dedicado a Gjaku, criatura ancestral vigilada por los archivos sombreados."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;500;700&family=Staatliches&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div id="capa-parallax"></div>
+    <header class="encabezado">
+      <h1>Gjaku</h1>
+      <nav class="navegacion">
+        <div class="grupo-escenas" role="group" aria-label="Cambiar escena">
+          <button class="boton-escena" data-escena="presentacion">Presentación</button>
+          <button class="boton-escena" data-escena="ficha">Ficha Técnica</button>
+          <button class="boton-escena" data-escena="cronologia">Cronología</button>
+        </div>
+        <div class="panel-audio" aria-label="Controles de audio">
+          <button
+            class="boton-audio"
+            data-rol="toggle-ambiente"
+            aria-pressed="false"
+            title="Activar o pausar la atmósfera sonora"
+          >
+            Ambiente
+          </button>
+          <label class="control-volumen" for="control-volumen">
+            <span id="etiqueta-volumen">Volumen</span>
+            <input
+              type="range"
+              id="control-volumen"
+              min="0"
+              max="100"
+              value="60"
+              step="1"
+              aria-labelledby="etiqueta-volumen"
+            />
+            <output data-volumen-actual for="control-volumen" aria-live="polite">60%</output>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main id="bestia-contenedor" class="bestia-contenedor">
+      <section id="escena-presentacion" class="escena activa">
+        <figure class="retrato">
+          <img src="img/gjaku.png" alt="Retrato bestiario de Gjaku" />
+          <figcaption id="retrato-leyenda">Gjaku en vigilia perpetua</figcaption>
+        </figure>
+        <article class="relato" id="relato-intro"></article>
+      </section>
+
+      <section id="escena-ficha" class="escena">
+        <article class="ficha" id="ficha-detallada"></article>
+      </section>
+
+      <section id="escena-cronologia" class="escena">
+        <h2>Trayectoria Documentada</h2>
+        <div id="linea-tiempo" class="linea-tiempo"></div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div>
+        <span id="registro-energia" aria-live="polite">Energía resonante: 0%</span>
+        <span id="registro-estado" class="registro-estado"></span>
+      </div>
+      <p>
+        Archivo construido por la célula de observación nocturna. Actualizaciones en cada plenilunio comprobado.
+      </p>
+    </footer>
+
+    <template id="plantilla-habilidad">
+      <details class="modulo-habilidad">
+        <summary class="cabecera-habilidad">
+          <span class="habilidad-nombre"></span>
+          <span class="habilidad-riesgo"></span>
+        </summary>
+        <p class="habilidad-descripcion"></p>
+      </details>
+    </template>
+
+    <template id="plantilla-evento">
+      <article class="evento">
+        <header>
+          <h3 class="evento-titulo"></h3>
+          <span class="evento-fecha"></span>
+        </header>
+        <p class="evento-detalle"></p>
+      </article>
+    </template>
+
+    <script type="module" src="scripts/main.js"></script>
+    <script nomodule src="scripts/main.nomodule.js"></script>
+  </body>
+</html>
+
